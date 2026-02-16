@@ -9,7 +9,8 @@ import storeAuth from "@/stores/auth";
 import storeUsers from "@/stores/users";
 import type { Events } from "@/types/emitter";
 import type { UserItem } from "@/types/user";
-import { defaultAvatarPath, getRoleIcon } from "@/utils";
+import { getDefaultAvatarPath, getRoleIcon } from "@/utils";
+import { getAssetPath } from "@/utils/config";
 
 const { t } = useI18n();
 const user = ref<UserItem | null>(null);
@@ -158,8 +159,8 @@ function closeDialog() {
                     :src="
                       imagePreviewUrl ||
                       (user.avatar_path
-                        ? `/assets/romm/assets/${user.avatar_path}?ts=${user.updated_at}`
-                        : defaultAvatarPath)
+                        ? getAssetPath(`/assets/romm/assets/${user.avatar_path}?ts=${user.updated_at}`)
+                        : getDefaultAvatarPath())
                     "
                   >
                     <v-fade-transition>

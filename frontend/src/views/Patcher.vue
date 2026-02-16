@@ -6,6 +6,7 @@ import { inject, ref, onMounted, watch, computed } from "vue";
 import { useI18n } from "vue-i18n";
 import MissingFromFSIcon from "@/components/common/MissingFromFSIcon.vue";
 import PlatformIcon from "@/components/common/Platform/PlatformIcon.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import romApi from "@/services/api/rom";
 import socket from "@/services/socket";
 import storeHeartbeat from "@/stores/heartbeat";
@@ -15,6 +16,8 @@ import storeScanning from "@/stores/scanning";
 import storeUpload from "@/stores/upload";
 import type { Events } from "@/types/emitter";
 import { formatBytes } from "@/utils";
+
+const { asset } = useAssetPath();
 
 // Declare global variables for RomPatcher
 declare global {
@@ -220,7 +223,7 @@ async function patchRom() {
     const patchArrayBuffer = await patchFile.value.arrayBuffer();
 
     // Create and use web worker for patching
-    const worker = new Worker("/assets/patcherjs/patcher.worker.js");
+    const worker = new Worker(asset("/assets/patcherjs/patcher.worker.js"));
 
     const patchedResult = await new Promise<{
       data: Uint8Array;
@@ -685,7 +688,7 @@ onMounted(async () => {
                                 rounded
                                 class="mr-1"
                               >
-                                <v-img src="/assets/scrappers/igdb.png" />
+                                <v-img :src="asset('/assets/scrappers/igdb.png')" />
                               </v-avatar>
 
                               <v-avatar
@@ -695,7 +698,7 @@ onMounted(async () => {
                                 rounded
                                 class="mr-1"
                               >
-                                <v-img src="/assets/scrappers/ss.png" />
+                                <v-img :src="asset('/assets/scrappers/ss.png')" />
                               </v-avatar>
 
                               <v-avatar
@@ -705,7 +708,7 @@ onMounted(async () => {
                                 rounded
                                 class="mr-1"
                               >
-                                <v-img src="/assets/scrappers/moby.png" />
+                                <v-img :src="asset('/assets/scrappers/moby.png')" />
                               </v-avatar>
 
                               <v-avatar
@@ -715,7 +718,7 @@ onMounted(async () => {
                                 rounded
                                 class="mr-1"
                               >
-                                <v-img src="/assets/scrappers/ra.png" />
+                                <v-img :src="asset('/assets/scrappers/ra.png')" />
                               </v-avatar>
 
                               <v-avatar
@@ -726,7 +729,7 @@ onMounted(async () => {
                                 class="mr-1"
                                 style="background: #185a7c"
                               >
-                                <v-img src="/assets/scrappers/launchbox.png" />
+                                <v-img :src="asset('/assets/scrappers/launchbox.png')" />
                               </v-avatar>
 
                               <v-avatar
@@ -736,7 +739,7 @@ onMounted(async () => {
                                 rounded
                                 class="mr-1"
                               >
-                                <v-img src="/assets/scrappers/hasheous.png" />
+                                <v-img :src="asset('/assets/scrappers/hasheous.png')" />
                               </v-avatar>
 
                               <v-avatar
@@ -746,7 +749,7 @@ onMounted(async () => {
                                 rounded
                                 class="mr-1"
                               >
-                                <v-img src="/assets/scrappers/flashpoint.png" />
+                                <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
                               </v-avatar>
 
                               <v-avatar
@@ -756,7 +759,7 @@ onMounted(async () => {
                                 size="25"
                                 rounded
                               >
-                                <v-img src="/assets/scrappers/hltb.png" />
+                                <v-img :src="asset('/assets/scrappers/hltb.png')" />
                               </v-avatar>
                             </v-col>
                           </v-row>
@@ -849,7 +852,7 @@ onMounted(async () => {
             t("patcher.powered-by")
           }}</span>
           <v-avatar rounded="0">
-            <v-img src="/assets/patcherjs/patcherjs.png" />
+            <v-img :src="asset('/assets/patcherjs/patcherjs.png')" />
           </v-avatar>
         </v-col>
       </v-row>

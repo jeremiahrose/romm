@@ -6,10 +6,13 @@ import { useDisplay } from "vuetify";
 import FavBtn from "@/components/common/Game/FavBtn.vue";
 import MissingFromFSIcon from "@/components/common/MissingFromFSIcon.vue";
 import PlatformIcon from "@/components/common/Platform/PlatformIcon.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import { ROUTES } from "@/plugins/router";
 import storePlatforms from "@/stores/platforms";
 import type { DetailedRom } from "@/stores/roms";
 import { toBrowserLocale } from "@/utils";
+
+const { asset } = useAssetPath();
 
 const props = defineProps<{ rom: DetailedRom }>();
 const { smAndDown } = useDisplay();
@@ -129,7 +132,7 @@ const hashMatches = computed(() => {
         >
           <v-chip class="pl-0 mt-1" size="small" title="IGDB ID" @click.stop>
             <v-avatar variant="text" class="mr-2" size="30" rounded="0">
-              <v-img src="/assets/scrappers/igdb.png" />
+              <v-img :src="asset('/assets/scrappers/igdb.png')" />
             </v-avatar>
             <span>{{ rom.igdb_id }}</span>
             <v-divider class="mx-2 border-opacity-25" vertical />
@@ -151,7 +154,7 @@ const hashMatches = computed(() => {
             @click.stop
           >
             <v-avatar variant="text" class="mr-2" size="30" rounded="0">
-              <v-img src="/assets/scrappers/moby.png" />
+              <v-img :src="asset('/assets/scrappers/moby.png')" />
             </v-avatar>
             <span>{{ rom.moby_id }}</span>
             <template
@@ -182,7 +185,7 @@ const hashMatches = computed(() => {
             @click.stop
           >
             <v-avatar variant="text" class="mr-2" size="30" rounded="0">
-              <v-img src="/assets/scrappers/ss.png" style="margin-left: -2px" />
+              <v-img :src="asset('/assets/scrappers/ss.png')" style="margin-left: -2px" />
             </v-avatar>
             <span>{{ rom.ss_id }}</span>
             <template v-if="rom.ss_metadata?.ss_score">
@@ -214,7 +217,7 @@ const hashMatches = computed(() => {
               rounded="0"
               style="background: #185a7c"
             >
-              <v-img src="/assets/scrappers/launchbox.png" />
+              <v-img :src="asset('/assets/scrappers/launchbox.png')" />
             </v-avatar>
             <span>{{ rom.launchbox_id }}</span>
             <template v-if="rom.launchbox_metadata?.community_rating">
@@ -240,7 +243,7 @@ const hashMatches = computed(() => {
             @click.stop
           >
             <v-avatar variant="text" class="mr-2" size="30" rounded="0">
-              <v-img src="/assets/scrappers/ra.png" style="margin-left: -2px" />
+              <v-img :src="asset('/assets/scrappers/ra.png')" style="margin-left: -2px" />
             </v-avatar>
             <span>{{ rom.ra_id }}</span>
           </v-chip>
@@ -264,7 +267,7 @@ const hashMatches = computed(() => {
               size="30"
               rounded="0"
             >
-              <v-img src="/assets/scrappers/hasheous.png" />
+              <v-img :src="asset('/assets/scrappers/hasheous.png')" />
             </v-avatar>
             <span>{{ rom.hasheous_id }}</span>
           </v-chip>
@@ -283,7 +286,7 @@ const hashMatches = computed(() => {
               size="30"
               rounded="0"
             >
-              <v-img src="/assets/scrappers/flashpoint.png" />
+              <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
             </v-avatar>
             <span>{{ rom.flashpoint_id.split("-").pop() }}…</span>
           </v-chip>
@@ -302,7 +305,7 @@ const hashMatches = computed(() => {
               size="30"
               rounded="0"
             >
-              <v-img src="/assets/scrappers/hltb.png" />
+              <v-img :src="asset('/assets/scrappers/hltb.png')" />
             </v-avatar>
             <span>{{ rom.hltb_id }}</span>
             <template v-if="rom.hltb_metadata?.review_score">
@@ -319,7 +322,7 @@ const hashMatches = computed(() => {
           title="ES-DE (gamelist.xml)"
         >
           <v-avatar variant="text" size="30" rounded="0">
-            <v-img src="/assets/scrappers/esde.png" />
+            <v-img :src="asset('/assets/scrappers/esde.png')" />
           </v-avatar>
         </v-chip>
         <a
@@ -331,7 +334,7 @@ const hashMatches = computed(() => {
         >
           <v-chip class="pl-0 mt-1" size="small" title="SGDB ID">
             <v-avatar variant="text" class="mr-2" size="30" rounded="0">
-              <v-img src="/assets/scrappers/sgdb.png" />
+              <v-img :src="asset('/assets/scrappers/sgdb.png')" />
             </v-avatar>
             <span>{{ rom.sgdb_id }}</span>
           </v-chip>

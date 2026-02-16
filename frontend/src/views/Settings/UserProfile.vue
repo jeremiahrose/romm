@@ -10,7 +10,8 @@ import storeAuth from "@/stores/auth";
 import storeUsers from "@/stores/users";
 import type { Events } from "@/types/emitter";
 import type { UserItem } from "@/types/user";
-import { defaultAvatarPath, getRoleIcon } from "@/utils";
+import { getDefaultAvatarPath, getRoleIcon } from "@/utils";
+import { getAssetPath } from "@/utils/config";
 
 const { t } = useI18n();
 const auth = storeAuth();
@@ -92,8 +93,8 @@ onUnmounted(() => {
                   :src="
                     imagePreviewUrl ||
                     (userToEdit.avatar_path
-                      ? `/assets/romm/assets/${userToEdit.avatar_path}?ts=${userToEdit.updated_at}`
-                      : defaultAvatarPath)
+                      ? getAssetPath(`/assets/romm/assets/${userToEdit.avatar_path}?ts=${userToEdit.updated_at}`)
+                      : getDefaultAvatarPath())
                   "
                 >
                   <v-fade-transition>

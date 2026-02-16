@@ -8,6 +8,7 @@ import { useDisplay } from "vuetify";
 import DeletePlatformDialog from "@/components/common/Platform/Dialog/DeletePlatform.vue";
 import PlatformIcon from "@/components/common/Platform/PlatformIcon.vue";
 import RSection from "@/components/common/RSection.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import platformApi from "@/services/api/platform";
 import socket from "@/services/socket";
 import storeAuth from "@/stores/auth";
@@ -19,6 +20,8 @@ import storeRoms from "@/stores/roms";
 import storeScanning from "@/stores/scanning";
 import type { Events } from "@/types/emitter";
 import { formatBytes } from "@/utils";
+
+const { asset } = useAssetPath();
 
 const { t } = useI18n();
 const emitter = inject<Emitter<Events>>("emitter");
@@ -317,7 +320,7 @@ watch(
             >
               <v-chip class="pl-0 mt-1" size="small" @click.stop>
                 <v-avatar variant="text" class="mr-2" size="30" rounded="0">
-                  <v-img src="/assets/scrappers/igdb.png" />
+                  <v-img :src="asset('/assets/scrappers/igdb.png')" />
                 </v-avatar>
                 <span>{{ currentPlatform.igdb_id }}</span>
               </v-chip>
@@ -333,7 +336,7 @@ watch(
               <v-chip class="pl-0 mt-1" size="small" @click.stop>
                 <v-avatar variant="text" class="mr-2" size="30" rounded="0">
                   <v-img
-                    src="/assets/scrappers/ss.png"
+                    :src="asset('/assets/scrappers/ss.png')"
                     style="margin-left: -2px"
                   />
                 </v-avatar>
@@ -350,7 +353,7 @@ watch(
             >
               <v-chip class="pl-0 mt-1" size="small" @click.stop>
                 <v-avatar variant="text" class="mr-2" size="30" rounded="0">
-                  <v-img src="/assets/scrappers/moby.png" />
+                  <v-img :src="asset('/assets/scrappers/moby.png')" />
                 </v-avatar>
                 <span>{{ currentPlatform.moby_id }}</span>
               </v-chip>
@@ -366,7 +369,7 @@ watch(
               <v-chip class="pl-0 mt-1" size="small" @click.stop>
                 <v-avatar variant="text" class="mr-2" size="30" rounded="0">
                   <v-img
-                    src="/assets/scrappers/ra.png"
+                    :src="asset('/assets/scrappers/ra.png')"
                     style="margin-left: -2px"
                   />
                 </v-avatar>
@@ -389,7 +392,7 @@ watch(
                   rounded="0"
                   style="background: #185a7c"
                 >
-                  <v-img src="/assets/scrappers/launchbox.png" />
+                  <v-img :src="asset('/assets/scrappers/launchbox.png')" />
                 </v-avatar>
                 <span>{{ currentPlatform.launchbox_id }}</span>
               </v-chip>
@@ -414,7 +417,7 @@ watch(
                   size="30"
                   rounded="0"
                 >
-                  <v-img src="/assets/scrappers/hasheous.png" />
+                  <v-img :src="asset('/assets/scrappers/hasheous.png')" />
                 </v-avatar>
                 <span>{{ currentPlatform.hasheous_id }}</span>
               </v-chip>
@@ -426,7 +429,7 @@ watch(
               title="Flashpoint"
             >
               <v-avatar variant="text" class="bg-surface" size="30" rounded="0">
-                <v-img src="/assets/scrappers/flashpoint.png" />
+                <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
               </v-avatar>
             </v-chip>
             <v-chip
@@ -436,7 +439,7 @@ watch(
               title="HLTB"
             >
               <v-avatar variant="text" class="bg-surface" size="30" rounded="0">
-                <v-img src="/assets/scrappers/hltb.png" />
+                <v-img :src="asset('/assets/scrappers/hltb.png')" />
               </v-avatar>
             </v-chip>
           </v-col>
@@ -519,7 +522,7 @@ watch(
                     <v-img
                       :aspect-ratio="aspectRatio.size"
                       cover
-                      src="/assets/default/cover/empty.svg"
+                      :src="asset('/assets/default/cover/empty.svg')"
                       :class="{ greyscale: !isSelected }"
                       class="d-flex align-center justify-center"
                     >

@@ -11,7 +11,8 @@ import userApi from "@/services/api/user";
 import storeAuth from "@/stores/auth";
 import storeUsers, { type User } from "@/stores/users";
 import type { Events } from "@/types/emitter";
-import { defaultAvatarPath, formatTimestamp, getRoleIcon } from "@/utils";
+import { getDefaultAvatarPath, formatTimestamp, getRoleIcon } from "@/utils";
+import { getAssetPath } from "@/utils/config";
 
 const { t, locale } = useI18n();
 const userSearch = ref("");
@@ -136,8 +137,8 @@ onMounted(() => {
             <v-img
               :src="
                 item.avatar_path
-                  ? `/assets/romm/assets/${item.avatar_path}?ts=${item.updated_at}`
-                  : defaultAvatarPath
+                  ? getAssetPath(`/assets/romm/assets/${item.avatar_path}?ts=${item.updated_at}`)
+                  : getDefaultAvatarPath()
               "
             />
           </v-avatar>

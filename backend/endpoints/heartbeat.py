@@ -20,6 +20,7 @@ from config import (
     SCHEDULED_UPDATE_LAUNCHBOX_METADATA_CRON,
     SCHEDULED_UPDATE_SWITCH_TITLEDB_CRON,
     UPLOAD_TIMEOUT,
+    URL_SUBPATH,
     YOUTUBE_BASE_URL,
 )
 from config.config_manager import config_manager as cm
@@ -114,6 +115,7 @@ async def heartbeat() -> HeartbeatResponse:
             "UPLOAD_TIMEOUT": UPLOAD_TIMEOUT,
             "DISABLE_USERPASS_LOGIN": DISABLE_USERPASS_LOGIN,
             "YOUTUBE_BASE_URL": YOUTUBE_BASE_URL,
+            "URL_SUBPATH": URL_SUBPATH,
         },
         "OIDC": {
             "ENABLED": OIDC_ENABLED,

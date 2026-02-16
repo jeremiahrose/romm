@@ -5,6 +5,7 @@ import { useI18n } from "vue-i18n";
 import { useDisplay } from "vuetify";
 import PlatformGroupList from "@/components/Setup/PlatformGroupList.vue";
 import RDialog from "@/components/common/RDialog.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import router from "@/plugins/router";
 import { ROUTES } from "@/plugins/router";
 import { refetchCSRFToken } from "@/services/api";
@@ -15,6 +16,8 @@ import storeHeartbeat from "@/stores/heartbeat";
 import type { Platform } from "@/stores/platforms";
 import storeUsers from "@/stores/users";
 import type { Events } from "@/types/emitter";
+
+const { asset } = useAssetPath();
 
 const { t } = useI18n();
 const { xs } = useDisplay();
@@ -442,7 +445,7 @@ onMounted(() => {
     height="85dvh"
   >
     <v-card-title>
-      <v-img src="/assets/isotipo.svg" class="mx-auto mt-6" width="70" />
+      <v-img :src="asset('/assets/isotipo.svg')" class="mx-auto mt-6" width="70" />
     </v-card-title>
     <v-stepper
       v-model="step"
@@ -791,7 +794,7 @@ onMounted(() => {
                     >
                       <template #prepend>
                         <v-avatar variant="text" size="30" rounded="1">
-                          <v-img :src="source.logo_path" />
+                          <v-img :src="asset(source.logo_path)" />
                         </v-avatar>
                       </template>
                       <template #append>

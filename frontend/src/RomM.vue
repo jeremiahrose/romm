@@ -3,8 +3,11 @@ import { useIdle, useLocalStorage } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { useAssetPath } from "@/composables/useAssetPath";
 import storeConsole from "@/stores/console";
 import storeLanguage from "@/stores/language";
+
+const { asset } = useAssetPath();
 
 const { locale } = useI18n();
 const languageStore = storeLanguage();
@@ -33,7 +36,7 @@ const { idle: mouseIdle } = useIdle(100, {
         <Transition name="fade" mode="out-in">
           <div v-if="!Component" id="app-loading-logo">
             <img
-              src="/assets/logos/romm_logo_xbox_one_circle_grayscale.svg"
+              :src="asset('/assets/logos/romm_logo_xbox_one_circle_grayscale.svg')"
               alt="Romm Logo"
             />
           </div>

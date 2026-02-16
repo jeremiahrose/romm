@@ -4,11 +4,14 @@ import { nextTick, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import RomListItem from "@/components/common/Game/ListItem.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import { ROUTES } from "@/plugins/router";
 import romApi from "@/services/api/rom";
 import type { DetailedRom } from "@/stores/roms";
 import type { RuffleSourceAPI } from "@/types/ruffle";
 import { getDownloadPath } from "@/utils";
+
+const { asset } = useAssetPath();
 
 const RUFFLE_VERSION = "0.2.0-nightly.2025.8.14";
 const DEFAULT_BACKGROUND_COLOR = "#0D1117";
@@ -54,7 +57,7 @@ function onPlay() {
       autoplay: "on",
       backgroundColor: backgroundColor.value,
       openUrlMode: "confirm",
-      publicPath: "/assets/ruffle/",
+      publicPath: asset("/assets/ruffle/"),
       url: getDownloadPath({ rom: rom.value }),
     });
     player.style.width = "100%";
@@ -102,7 +105,7 @@ onMounted(async () => {
   }
 
   const script = document.createElement("script");
-  script.src = "/assets/ruffle/ruffle.js";
+  script.src = asset("/assets/ruffle/ruffle.js");
 
   script.onerror = () => {
     const fallbackScript = document.createElement("script");
@@ -136,7 +139,7 @@ onMounted(async () => {
     >
       <v-row no-gutters>
         <v-col>
-          <v-img class="mx-auto" width="250" src="/assets/ruffle/ruffle.svg" />
+          <v-img class="mx-auto" width="250" :src="asset('/assets/ruffle/ruffle.svg')" />
         </v-col>
       </v-row>
 

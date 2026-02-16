@@ -34,6 +34,7 @@ class FrontendDict(TypedDict):
     UPLOAD_TIMEOUT: int
     DISABLE_USERPASS_LOGIN: bool
     YOUTUBE_BASE_URL: str
+    URL_SUBPATH: str
 
 
 class OIDCDict(TypedDict):

@@ -13,7 +13,8 @@ import identityApi from "@/services/api/identity";
 import storeAuth from "@/stores/auth";
 import storeNavigation from "@/stores/navigation";
 import type { Events } from "@/types/emitter";
-import { defaultAvatarPath, getRoleIcon } from "@/utils";
+import { getDefaultAvatarPath, getRoleIcon } from "@/utils";
+import { getAssetPath } from "@/utils/config";
 
 const { t } = useI18n();
 const navigationStore = storeNavigation();
@@ -83,8 +84,8 @@ function onClose() {
         <v-img
           :src="
             user?.avatar_path
-              ? `/assets/romm/assets/${user?.avatar_path}?ts=${user?.updated_at}`
-              : defaultAvatarPath
+              ? getAssetPath(`/assets/romm/assets/${user?.avatar_path}?ts=${user?.updated_at}`)
+              : getDefaultAvatarPath()
           "
           cover
           class="rounded"

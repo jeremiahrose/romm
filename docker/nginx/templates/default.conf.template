@@ -39,6 +39,11 @@ server {
         add_header Access-Control-Allow-Headers *;
         add_header Cross-Origin-Embedder-Policy $coep_header;
         add_header Cross-Origin-Opener-Policy $coop_header;
+
+        # Inject runtime configuration into index.html
+        sub_filter '</head>' '<script>window.__ROMM_CONFIG__={URL_SUBPATH:"${URL_SUBPATH}"};</script></head>';
+        sub_filter_once on;
+        sub_filter_types text/html;
     }
 
     # Static files

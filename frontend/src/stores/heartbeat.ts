@@ -42,6 +42,7 @@ const defaultHeartbeat: Heartbeat = {
     UPLOAD_TIMEOUT: 20,
     DISABLE_USERPASS_LOGIN: false,
     YOUTUBE_BASE_URL: "https://www.youtube.com",
+    URL_SUBPATH: "",
   },
   OIDC: {
     ENABLED: false,

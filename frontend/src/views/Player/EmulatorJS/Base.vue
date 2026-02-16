@@ -9,6 +9,7 @@ import { useDisplay } from "vuetify";
 import type { FirmwareSchema, SaveSchema, StateSchema } from "@/__generated__";
 import AssetCard from "@/components/common/Game/AssetCard.vue";
 import GameCard from "@/components/common/Game/Card/Base.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import { ROUTES } from "@/plugins/router";
 import firmwareApi from "@/services/api/firmware";
 import romApi from "@/services/api/rom";
@@ -20,6 +21,8 @@ import type { Events } from "@/types/emitter";
 import { getSupportedEJSCores } from "@/utils";
 import CacheDialog from "@/views/Player/EmulatorJS/CacheDialog.vue";
 import Player from "@/views/Player/EmulatorJS/Player.vue";
+
+const { asset } = useAssetPath();
 
 const { t } = useI18n();
 const { xs, mdAndUp, smAndDown } = useDisplay();
@@ -64,7 +67,7 @@ async function onPlay() {
 
   const { EJS_NETPLAY_ENABLED } = configStore.config;
   const EMULATORJS_VERSION = EJS_NETPLAY_ENABLED ? "nightly" : "4.2.3";
-  const LOCAL_PATH = "/assets/emulatorjs/data";
+  const LOCAL_PATH = asset("/assets/emulatorjs/data");
   const CDN_PATH = `https://cdn.emulatorjs.org/${EMULATORJS_VERSION}/data`;
 
   function loadScript(src: string): Promise<void> {
@@ -572,7 +575,7 @@ function openCacheDialog() {
             >Powered by emulatorjs</span
           >
           <v-avatar size="50" rounded="0">
-            <v-img src="/assets/emulatorjs/emulatorjs-logotype.svg" />
+            <v-img :src="asset('/assets/emulatorjs/emulatorjs-logotype.svg')" />
           </v-avatar>
         </v-col>
       </v-row>

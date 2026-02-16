@@ -11,6 +11,7 @@ import storeAuth from "@/stores/auth";
 import storeHeartbeat from "@/stores/heartbeat";
 import storeRoms from "@/stores/roms";
 import type { User } from "@/stores/users";
+import { getUrlSubpath } from "@/utils/config";
 
 export const ROUTES = {
   SETUP: "setup",
@@ -299,7 +300,7 @@ interface RoutePermissions {
 }
 
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHistory(getUrlSubpath() || process.env.BASE_URL),
   routes,
   scrollBehavior(to, from, savedPosition) {
     // If savedPosition is available, it's a popstate navigation (back/forward)

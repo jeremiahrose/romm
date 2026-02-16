@@ -8,6 +8,7 @@ import type { Config } from "@/stores/config";
 import type { Heartbeat } from "@/stores/heartbeat";
 import storeNavigation from "@/stores/navigation";
 import type { SimpleRom } from "@/stores/roms";
+import { getAssetPath, getUrlSubpath } from "@/utils/config";
 
 /**
  * Views configuration object.
@@ -75,7 +76,9 @@ export function getRoleIcon(role: string) {
 /**
  * Default path for user avatars.
  */
-export const defaultAvatarPath = "/assets/default/user.svg";
+export function getDefaultAvatarPath(): string {
+  return getAssetPath("/assets/default/user.svg");
+}
 
 /**
  * Normalize a string by converting it to lowercase and removing diacritics.
@@ -118,14 +121,16 @@ export function getDownloadPath({
   rom: SimpleRom;
   fileIDs?: number[];
 }) {
+  const subpath = getUrlSubpath();
   const queryParams = new URLSearchParams();
   if (fileIDs.length > 0) {
     queryParams.append("file_ids", fileIDs.join(","));
   }
   const queryString = queryParams.toString();
-  return `/api/roms/${rom.id}/content/${rom.fs_name}${
+  const apiPath = `/api/roms/${rom.id}/content/${rom.fs_name}${
     queryString ? `?${queryString}` : ""
   }`;
+  return subpath ? `${subpath}${apiPath}` : apiPath;
 }
 
 export function getDownloadLink({
@@ -798,7 +803,9 @@ export function platformCategoryToIcon(category: string) {
   }
 }
 
-export const FRONTEND_RESOURCES_PATH = "/assets/romm/resources";
+export function getFrontendResourcesPath(): string {
+  return getAssetPath("/assets/romm/resources");
+}
 
 export const CD_BASED_SYSTEMS = new Set([
   "3do", // 3DO

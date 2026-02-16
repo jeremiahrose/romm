@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useAssetPath } from "@/composables/useAssetPath";
 import type { SearchRom } from "@/stores/roms";
 
+const { asset } = useAssetPath();
 defineProps<{ rom: SearchRom }>();
 </script>
 
@@ -22,7 +24,7 @@ defineProps<{ rom: SearchRom }>();
           size="28"
           rounded="1"
         >
-          <v-img src="/assets/scrappers/igdb.png" />
+          <v-img :src="asset('/assets/scrappers/igdb.png')" />
         </v-avatar>
       </template>
     </v-tooltip>
@@ -42,7 +44,7 @@ defineProps<{ rom: SearchRom }>();
           size="28"
           rounded="1"
         >
-          <v-img src="/assets/scrappers/moby.png" />
+          <v-img :src="asset('/assets/scrappers/moby.png')" />
         </v-avatar>
       </template>
     </v-tooltip>
@@ -62,7 +64,7 @@ defineProps<{ rom: SearchRom }>();
           size="28"
           rounded="1"
         >
-          <v-img src="/assets/scrappers/ss.png" />
+          <v-img :src="asset('/assets/scrappers/ss.png')" />
         </v-avatar>
       </template>
     </v-tooltip>
@@ -82,7 +84,7 @@ defineProps<{ rom: SearchRom }>();
           size="28"
           rounded="1"
         >
-          <v-img src="/assets/scrappers/launchbox.png" />
+          <v-img :src="asset('/assets/scrappers/launchbox.png')" />
         </v-avatar>
       </template>
     </v-tooltip>
@@ -102,7 +104,7 @@ defineProps<{ rom: SearchRom }>();
           size="28"
           rounded="1"
         >
-          <v-img src="/assets/scrappers/flashpoint.png" />
+          <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
         </v-avatar>
       </template>
     </v-tooltip>

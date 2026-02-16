@@ -10,6 +10,7 @@ import PlayBtn from "@/components/common/Game/PlayBtn.vue";
 import RAvatarRom from "@/components/common/Game/RAvatar.vue";
 import MissingFromFSIcon from "@/components/common/MissingFromFSIcon.vue";
 import PlatformIcon from "@/components/common/Platform/PlatformIcon.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import { ROUTES } from "@/plugins/router";
 import romApi from "@/services/api/rom";
 import storeAuth from "@/stores/auth";
@@ -25,6 +26,8 @@ import {
   regionToEmoji,
   toBrowserLocale,
 } from "@/utils";
+
+const { asset } = useAssetPath();
 
 const { locale } = useI18n();
 
@@ -229,7 +232,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="IGDB match"
               >
                 <v-avatar variant="text" size="20" rounded>
-                  <v-img src="/assets/scrappers/igdb.png" />
+                  <v-img :src="asset('/assets/scrappers/igdb.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip
@@ -239,7 +242,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="ScreenScraper match"
               >
                 <v-avatar variant="text" size="20" rounded>
-                  <v-img src="/assets/scrappers/ss.png" />
+                  <v-img :src="asset('/assets/scrappers/ss.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip
@@ -249,7 +252,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="MobyGames match"
               >
                 <v-avatar variant="text" size="20" rounded>
-                  <v-img src="/assets/scrappers/moby.png" />
+                  <v-img :src="asset('/assets/scrappers/moby.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip
@@ -259,7 +262,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="LaunchBox match"
               >
                 <v-avatar variant="text" size="20" style="background: #185a7c">
-                  <v-img src="/assets/scrappers/launchbox.png" />
+                  <v-img :src="asset('/assets/scrappers/launchbox.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip
@@ -269,7 +272,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="RetroAchievements match"
               >
                 <v-avatar variant="text" size="20" rounded>
-                  <v-img src="/assets/scrappers/ra.png" />
+                  <v-img :src="asset('/assets/scrappers/ra.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip
@@ -279,7 +282,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="Flashpoint match"
               >
                 <v-avatar variant="text" size="20" rounded>
-                  <v-img src="/assets/scrappers/flashpoint.png" />
+                  <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip
@@ -289,7 +292,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="HowLongToBeat match"
               >
                 <v-avatar variant="text" size="20" rounded>
-                  <v-img src="/assets/scrappers/hltb.png" />
+                  <v-img :src="asset('/assets/scrappers/hltb.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip
@@ -299,7 +302,7 @@ function updateOptions({ sortBy }: { sortBy: SortBy }) {
                 title="ES-DE match"
               >
                 <v-avatar variant="text" size="20" rounded>
-                  <v-img src="/assets/scrappers/esde.png" />
+                  <v-img :src="asset('/assets/scrappers/esde.png')" />
                 </v-avatar>
               </v-chip>
               <v-chip

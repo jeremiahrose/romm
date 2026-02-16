@@ -16,7 +16,10 @@ import {
 import storeCollections from "@/stores/collections";
 import storeHeartbeat from "@/stores/heartbeat";
 import { type SimpleRom } from "@/stores/roms";
-import { FRONTEND_RESOURCES_PATH } from "@/utils";
+import { getFrontendResourcesPath } from "@/utils";
+import { useAssetPath } from "@/composables/useAssetPath";
+
+const { asset } = useAssetPath();
 import {
   EXTENSION_REGEX,
   getMissingCoverImage,
@@ -56,7 +59,7 @@ const {
 
 const largeCover = computed(() => {
   if (boxartStyleCover.value)
-    return `${FRONTEND_RESOURCES_PATH}/${boxartStyleCover.value}`;
+    return `${getFrontendResourcesPath()}/${boxartStyleCover.value}`;
   const pathCoverLarge = isWebpEnabled.value
     ? props.rom.path_cover_large?.replace(EXTENSION_REGEX, ".webp")
     : props.rom.path_cover_large;
@@ -65,7 +68,7 @@ const largeCover = computed(() => {
 
 const smallCover = computed(() => {
   if (boxartStyleCover.value)
-    return `${FRONTEND_RESOURCES_PATH}/${boxartStyleCover.value}`;
+    return `${getFrontendResourcesPath()}/${boxartStyleCover.value}`;
   const pathCoverSmall = isWebpEnabled.value
     ? props.rom.path_cover_small?.replace(EXTENSION_REGEX, ".webp")
     : props.rom.path_cover_small;
@@ -182,14 +185,14 @@ onBeforeUnmount(() => {
         <div class="relative max-h-full" style="margin-top: -40px">
           <video
             ref="hover-video-ref"
-            :src="`${FRONTEND_RESOURCES_PATH}/${localVideoPath}`"
+            :src="`${getFrontendResourcesPath()}/${localVideoPath}`"
             class="hover-video absolute"
             loop
             playsinline
             preload="none"
           />
           <img
-            src="/assets/default/miximage.png"
+            :src="asset('/assets/default/miximage.png')"
             style="z-index: 1"
             class="relative"
           />

@@ -2,8 +2,11 @@
 import type { Emitter } from "mitt";
 import { ref, computed, onMounted } from "vue";
 import { inject } from "vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import type { UpdateRom } from "@/services/api/rom";
 import type { Events } from "@/types/emitter";
+
+const { asset } = useAssetPath();
 
 interface Props {
   rom: UpdateRom;
@@ -89,7 +92,7 @@ const saveMetadata = () => {
   <v-expansion-panel v-if="rom[metadataField]" elevation="0">
     <v-expansion-panel-title class="bg-toplayer">
       <v-avatar size="26" rounded class="mr-2">
-        <v-img :src="iconSrc" />
+        <v-img :src="asset(iconSrc)" />
       </v-avatar>
       {{ label }} {{ $t("rom.metadata") }}
     </v-expansion-panel-title>

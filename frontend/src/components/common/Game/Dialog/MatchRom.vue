@@ -8,12 +8,15 @@ import EmptyManualMatch from "@/components/common/EmptyStates/EmptyManualMatch.v
 import GameCard from "@/components/common/Game/Card/Base.vue";
 import Skeleton from "@/components/common/Game/Card/Skeleton.vue";
 import RDialog from "@/components/common/RDialog.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import romApi from "@/services/api/rom";
 import storeGalleryView from "@/stores/galleryView";
 import storeHeartbeat from "@/stores/heartbeat";
 import storeRoms, { type SimpleRom, type SearchRom } from "@/stores/roms";
 import type { Events } from "@/types/emitter";
 import { getMissingCoverImage } from "@/utils/covers";
+
+const { asset } = useAssetPath();
 
 type MatchedSource = {
   url_cover: string | undefined;
@@ -358,7 +361,7 @@ onBeforeUnmount(() => {
             rounded="1"
             @click="toggleSourceFilter('IGDB')"
           >
-            <v-img src="/assets/scrappers/igdb.png" />
+            <v-img :src="asset('/assets/scrappers/igdb.png')" />
           </v-avatar>
         </template>
       </v-tooltip>
@@ -389,7 +392,7 @@ onBeforeUnmount(() => {
             rounded="1"
             @click="toggleSourceFilter('Mobygames')"
           >
-            <v-img src="/assets/scrappers/moby.png" />
+            <v-img :src="asset('/assets/scrappers/moby.png')" />
           </v-avatar>
         </template>
       </v-tooltip>
@@ -419,7 +422,7 @@ onBeforeUnmount(() => {
             rounded="1"
             @click="toggleSourceFilter('Screenscraper')"
           >
-            <v-img src="/assets/scrappers/ss.png" />
+            <v-img :src="asset('/assets/scrappers/ss.png')" />
           </v-avatar>
         </template>
       </v-tooltip>
@@ -450,7 +453,7 @@ onBeforeUnmount(() => {
             rounded="1"
             @click="toggleSourceFilter('Launchbox')"
           >
-            <v-img src="/assets/scrappers/launchbox.png" />
+            <v-img :src="asset('/assets/scrappers/launchbox.png')" />
           </v-avatar>
         </template>
       </v-tooltip>
@@ -481,7 +484,7 @@ onBeforeUnmount(() => {
             rounded="1"
             @click="toggleSourceFilter('Flashpoint')"
           >
-            <v-img src="/assets/scrappers/flashpoint.png" />
+            <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
           </v-avatar>
         </template>
       </v-tooltip>
@@ -621,7 +624,7 @@ onBeforeUnmount(() => {
                 >
                   <template #append-inner-right>
                     <v-avatar class="mr-1 mb-1" size="30" rounded="1">
-                      <v-img :src="source.logo_path" />
+                      <v-img :src="asset(source.logo_path)" />
                     </v-avatar>
                   </template>
                 </GameCard>

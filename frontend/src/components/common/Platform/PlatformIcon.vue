@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useAssetPath } from "@/composables/useAssetPath";
+
+const { asset } = useAssetPath();
+
 withDefaults(
   defineProps<{
     slug: string;
@@ -18,15 +22,15 @@ withDefaults(
     :rounded="rounded"
     :title="name || slug"
   >
-    <v-img :src="`/assets/platforms/${(fsSlug || slug).toLowerCase()}.svg`">
+    <v-img :src="asset(`/assets/platforms/${(fsSlug || slug).toLowerCase()}.svg`)">
       <template #error>
-        <v-img :src="`/assets/platforms/${(fsSlug || slug).toLowerCase()}.ico`">
+        <v-img :src="asset(`/assets/platforms/${(fsSlug || slug).toLowerCase()}.ico`)">
           <template #error>
-            <v-img :src="`/assets/platforms/${slug.toLowerCase()}.svg`">
+            <v-img :src="asset(`/assets/platforms/${slug.toLowerCase()}.svg`)">
               <template #error>
-                <v-img :src="`/assets/platforms/${slug.toLowerCase()}.ico`">
+                <v-img :src="asset(`/assets/platforms/${slug.toLowerCase()}.ico`)">
                   <template #error>
-                    <v-img src="/assets/platforms/default.ico" />
+                    <v-img :src="asset('/assets/platforms/default.ico')" />
                   </template>
                 </v-img>
               </template>

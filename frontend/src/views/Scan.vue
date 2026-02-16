@@ -7,6 +7,7 @@ import { useDisplay } from "vuetify";
 import ScanPlatform from "@/components/Scan/ScanPlatform.vue";
 import MissingFromFSIcon from "@/components/common/MissingFromFSIcon.vue";
 import PlatformIcon from "@/components/common/Platform/PlatformIcon.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import { useAutoScroll } from "@/composables/useAutoScroll";
 import { ROUTES } from "@/plugins/router";
 import socket from "@/services/socket";
@@ -15,6 +16,8 @@ import storeHeartbeat, { type MetadataOption } from "@/stores/heartbeat";
 import storePlatforms from "@/stores/platforms";
 import storeScanning from "@/stores/scanning";
 import { platformCategoryToIcon } from "@/utils";
+
+const { asset } = useAssetPath();
 
 const LOCAL_STORAGE_METADATA_SOURCES_KEY = "scan.metadataSources";
 const { t } = useI18n();
@@ -221,7 +224,7 @@ async function stopScan() {
                         rounded
                         class="mr-1"
                       >
-                        <v-img src="/assets/scrappers/igdb.png" />
+                        <v-img :src="asset('/assets/scrappers/igdb.png')" />
                       </v-avatar>
 
                       <v-avatar
@@ -231,7 +234,7 @@ async function stopScan() {
                         rounded
                         class="mr-1"
                       >
-                        <v-img src="/assets/scrappers/ss.png" />
+                        <v-img :src="asset('/assets/scrappers/ss.png')" />
                       </v-avatar>
 
                       <v-avatar
@@ -241,7 +244,7 @@ async function stopScan() {
                         rounded
                         class="mr-1"
                       >
-                        <v-img src="/assets/scrappers/moby.png" />
+                        <v-img :src="asset('/assets/scrappers/moby.png')" />
                       </v-avatar>
 
                       <v-avatar
@@ -251,7 +254,7 @@ async function stopScan() {
                         rounded
                         class="mr-1"
                       >
-                        <v-img src="/assets/scrappers/ra.png" />
+                        <v-img :src="asset('/assets/scrappers/ra.png')" />
                       </v-avatar>
 
                       <v-avatar
@@ -262,7 +265,7 @@ async function stopScan() {
                         class="mr-1"
                         style="background: #185a7c"
                       >
-                        <v-img src="/assets/scrappers/launchbox.png" />
+                        <v-img :src="asset('/assets/scrappers/launchbox.png')" />
                       </v-avatar>
 
                       <v-avatar
@@ -272,7 +275,7 @@ async function stopScan() {
                         rounded
                         class="mr-1"
                       >
-                        <v-img src="/assets/scrappers/hasheous.png" />
+                        <v-img :src="asset('/assets/scrappers/hasheous.png')" />
                       </v-avatar>
 
                       <v-avatar
@@ -282,7 +285,7 @@ async function stopScan() {
                         rounded
                         class="mr-1"
                       >
-                        <v-img src="/assets/scrappers/flashpoint.png" />
+                        <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
                       </v-avatar>
 
                       <v-avatar
@@ -292,7 +295,7 @@ async function stopScan() {
                         size="25"
                         rounded
                       >
-                        <v-img src="/assets/scrappers/hltb.png" />
+                        <v-img :src="asset('/assets/scrappers/hltb.png')" />
                       </v-avatar>
                     </v-col>
                   </v-row>
@@ -360,14 +363,14 @@ async function stopScan() {
               >
                 <template #prepend>
                   <v-avatar size="25" rounded="1">
-                    <v-img :src="item.raw.logo_path" />
+                    <v-img :src="asset(item.raw.logo_path)" />
                   </v-avatar>
                 </template>
               </v-list-item>
             </template>
             <template #chip="{ item }">
               <v-avatar class="mx-1" size="24" rounded="1">
-                <v-img :src="item.raw.logo_path" />
+                <v-img :src="asset(item.raw.logo_path)" />
               </v-avatar>
             </template>
           </v-select>

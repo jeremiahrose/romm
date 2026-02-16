@@ -23,6 +23,7 @@ from config import (
     OIDC_ENABLED,
     ROMM_AUTH_SECRET_KEY,
     SENTRY_DSN,
+    URL_SUBPATH,
 )
 from endpoints import (
     auth,
@@ -78,6 +79,7 @@ app = FastAPI(
     title="RomM API",
     version=get_version(),
     lifespan=lifespan,
+    root_path=URL_SUBPATH,
     docs_url="/api/docs",
     redoc_url="/api/redoc",
 )

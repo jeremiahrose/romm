@@ -3,9 +3,12 @@ import type { Emitter } from "mitt";
 import { inject, ref, onBeforeMount } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter, useRoute } from "vue-router";
+import { useAssetPath } from "@/composables/useAssetPath";
 import userApi from "@/services/api/user";
 import storeUsers from "@/stores/users";
 import type { Events } from "@/types/emitter";
+
+const { asset } = useAssetPath();
 
 const { t } = useI18n();
 const emitter = inject<Emitter<Events>>("emitter");
@@ -56,7 +59,7 @@ onBeforeMount(() => {
 
 <template>
   <v-card class="translucent py-8 px-5" width="500">
-    <v-img src="/assets/isotipo.svg" class="mx-auto mb-8" width="80" />
+    <v-img :src="asset('/assets/isotipo.svg')" class="mx-auto mb-8" width="80" />
     <v-row class="text-white justify-center mt-2" no-gutters>
       <v-col cols="10">
         <v-form v-model="validForm" @submit.prevent="register">

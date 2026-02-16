@@ -3,10 +3,11 @@ import { default as Cookies } from "js-cookie";
 import { debounce } from "lodash";
 import router from "@/plugins/router";
 import { ROUTES } from "@/plugins/router";
+import { getApiBaseUrl } from "@/utils/config";
 
 const api = axios.create({
   // This will keep the url query params on refresh
-  baseURL: "/api",
+  baseURL: getApiBaseUrl(),
   timeout: 120000,
   paramsSerializer: {
     serialize: (params) => {

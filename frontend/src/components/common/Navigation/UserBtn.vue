@@ -3,7 +3,8 @@ import { storeToRefs } from "pinia";
 import { useDisplay } from "vuetify";
 import storeAuth from "@/stores/auth";
 import storeNavigation from "@/stores/navigation";
-import { defaultAvatarPath } from "@/utils";
+import { getDefaultAvatarPath } from "@/utils";
+import { getAssetPath } from "@/utils/config";
 
 const auth = storeAuth();
 const navigationStore = storeNavigation();
@@ -25,8 +26,8 @@ const { smAndDown } = useDisplay();
     <v-img
       :src="
         user?.avatar_path
-          ? `/assets/romm/assets/${user?.avatar_path}?ts=${user?.updated_at}`
-          : defaultAvatarPath
+          ? getAssetPath(`/assets/romm/assets/${user?.avatar_path}?ts=${user?.updated_at}`)
+          : getDefaultAvatarPath()
       "
     />
   </v-avatar>

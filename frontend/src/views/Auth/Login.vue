@@ -3,11 +3,14 @@ import type { Emitter } from "mitt";
 import { inject, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
+import { useAssetPath } from "@/composables/useAssetPath";
 import { refetchCSRFToken } from "@/services/api";
 import identityApi from "@/services/api/identity";
 import storeAuth from "@/stores/auth";
 import storeHeartbeat from "@/stores/heartbeat";
 import type { Events } from "@/types/emitter";
+
+const { asset } = useAssetPath();
 
 const { t } = useI18n();
 const heartbeatStore = storeHeartbeat();
@@ -105,7 +108,7 @@ onMounted(async () => {
 
 <template>
   <v-card class="translucent py-8 px-5" width="500">
-    <v-img src="/assets/isotipo.svg" class="mx-auto mb-8" width="80" />
+    <v-img :src="asset('/assets/isotipo.svg')" class="mx-auto mb-8" width="80" />
     <v-expand-transition>
       <v-row
         v-if="!forgotMode"

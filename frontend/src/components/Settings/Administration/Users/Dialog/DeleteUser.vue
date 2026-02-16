@@ -7,7 +7,8 @@ import userApi from "@/services/api/user";
 import storeUsers from "@/stores/users";
 import type { Events } from "@/types/emitter";
 import type { UserItem } from "@/types/user";
-import { defaultAvatarPath } from "@/utils";
+import { getDefaultAvatarPath } from "@/utils";
+import { getAssetPath } from "@/utils/config";
 
 const user = ref<UserItem | null>(null);
 const show = ref(false);
@@ -65,8 +66,8 @@ function closeDialog() {
           <v-img
             :src="
               user.avatar_path
-                ? `/assets/romm/assets/${user.avatar_path}?ts=${user.updated_at}`
-                : defaultAvatarPath
+                ? getAssetPath(`/assets/romm/assets/${user.avatar_path}?ts=${user.updated_at}`)
+                : getDefaultAvatarPath()
             "
           /> </v-avatar
         ><span class="text-primary ml-1">{{ user.username }}</span

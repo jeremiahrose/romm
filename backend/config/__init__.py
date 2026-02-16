@@ -24,6 +24,24 @@ def _get_env(var: str, fallback: str | None = None) -> str | None:
 ROMM_BASE_URL: Final[str] = _get_env("ROMM_BASE_URL", "http://0.0.0.0")
 ROMM_PORT: Final[int] = safe_int(_get_env("ROMM_PORT"), 8080)
 
+
+def _normalize_url_subpath(path: str | None) -> str:
+    """Normalize URL subpath to have leading slash but no trailing slash."""
+    if not path:
+        return ""
+    path = path.strip()
+    if not path:
+        return ""
+    # Ensure leading slash
+    if not path.startswith("/"):
+        path = "/" + path
+    # Remove trailing slash
+    path = path.rstrip("/")
+    return path
+
+
+URL_SUBPATH: Final[str] = _normalize_url_subpath(_get_env("URL_SUBPATH"))
+
 # GUNICORN
 DEV_MODE: Final[bool] = safe_str_to_bool(_get_env("DEV_MODE"))
 DEV_HOST: Final[str] = _get_env("DEV_HOST", "127.0.0.1")

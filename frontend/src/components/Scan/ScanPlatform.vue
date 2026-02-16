@@ -2,10 +2,12 @@
 import { useI18n } from "vue-i18n";
 import RomListItem from "@/components/common/Game/ListItem.vue";
 import PlatformIcon from "@/components/common/Platform/PlatformIcon.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import type { ScanningPlatform } from "@/stores/scanning";
 
 defineProps<{ platform: ScanningPlatform }>();
 
+const { asset } = useAssetPath();
 const { t } = useI18n();
 </script>
 
@@ -83,7 +85,7 @@ const { t } = useI18n();
             title="IGDB match"
           >
             <v-avatar variant="text" size="26" rounded>
-              <v-img src="/assets/scrappers/igdb.png" />
+              <v-img :src="asset('/assets/scrappers/igdb.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -93,7 +95,7 @@ const { t } = useI18n();
             title="ScreenScraper match"
           >
             <v-avatar variant="text" size="26" rounded>
-              <v-img src="/assets/scrappers/ss.png" />
+              <v-img :src="asset('/assets/scrappers/ss.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -103,7 +105,7 @@ const { t } = useI18n();
             title="MobyGames match"
           >
             <v-avatar variant="text" size="26" rounded>
-              <v-img src="/assets/scrappers/moby.png" />
+              <v-img :src="asset('/assets/scrappers/moby.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -113,7 +115,7 @@ const { t } = useI18n();
             title="LaunchBox match"
           >
             <v-avatar variant="text" size="26" style="background: #185a7c">
-              <v-img src="/assets/scrappers/launchbox.png" />
+              <v-img :src="asset('/assets/scrappers/launchbox.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -123,7 +125,7 @@ const { t } = useI18n();
             title="RetroAchievements match"
           >
             <v-avatar variant="text" size="26" rounded>
-              <v-img src="/assets/scrappers/ra.png" />
+              <v-img :src="asset('/assets/scrappers/ra.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -133,7 +135,7 @@ const { t } = useI18n();
             title="Hasheous match"
           >
             <v-avatar variant="text" size="18" rounded>
-              <v-img src="/assets/scrappers/hasheous.png" />
+              <v-img :src="asset('/assets/scrappers/hasheous.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -143,7 +145,7 @@ const { t } = useI18n();
             title="Flashpoint match"
           >
             <v-avatar variant="text" size="18" rounded>
-              <v-img src="/assets/scrappers/flashpoint.png" />
+              <v-img :src="asset('/assets/scrappers/flashpoint.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -153,7 +155,7 @@ const { t } = useI18n();
             title="HowLongToBeat match"
           >
             <v-avatar variant="text" size="18" rounded>
-              <v-img src="/assets/scrappers/hltb.png" />
+              <v-img :src="asset('/assets/scrappers/hltb.png')" />
             </v-avatar>
           </v-chip>
           <v-chip
@@ -163,7 +165,7 @@ const { t } = useI18n();
             title="ES-DE match"
           >
             <v-avatar variant="text" size="18" rounded>
-              <v-img src="/assets/scrappers/esde.png" />
+              <v-img :src="asset('/assets/scrappers/esde.png')" />
             </v-avatar>
           </v-chip>
         </template>

@@ -2,8 +2,11 @@
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import RSection from "@/components/common/RSection.vue";
+import { useAssetPath } from "@/composables/useAssetPath";
 import storeConfig from "@/stores/config";
 import storeHeartbeat from "@/stores/heartbeat";
+
+const { asset } = useAssetPath();
 
 const { t } = useI18n();
 const heartbeat = storeHeartbeat();
@@ -159,7 +162,7 @@ onMounted(() => {
           <v-card class="pa-4 h-100 bg-toplayer" variant="elevated">
             <div class="d-flex align-center mb-3">
               <v-avatar variant="text" size="48" rounded="1" class="mr-3">
-                <v-img :src="source.logo_path" />
+                <v-img :src="asset(source.logo_path)" />
               </v-avatar>
               <div class="flex-grow-1">
                 <h3 class="text-h6 text-white">{{ source.name }}</h3>
